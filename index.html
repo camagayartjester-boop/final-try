@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nama National High School | Official Website</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* ===== BASE ===== */
+body {
+  background: radial-gradient(circle at top, #0a1931, #000814);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== STARS BACKGROUND ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 80% 60%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(2px 2px at 50% 90%, rgba(255,255,255,0.1), transparent);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(25, 25, 112, 0.9));
+  padding: 12px 50px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.logo-text span {
+  font-size: 13px;
+  color: #b0b0b0;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  z-index: 15;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-links a:hover {
+  color: #ffd700;
+}
+
+/* DROPDOWNS */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background: rgba(15, 15, 40, 0.95);
+  min-width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 12px 15px;
+  font-size: 15px;
+  color: #fff;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffd700;
+}
+
+.dropdown.active .dropdown-content {
+  display: block;
+}
+
+/* ===== HERO SECTION ===== */
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 160px 20px 140px;
+  flex: 1;
+}
+
+.content h1 {
+  font-size: 70px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  color: #ffd700;
+  text-transform: uppercase;
+}
+
+.content p {
+  font-size: 20px;
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* ===== ENROLL BUTTON ===== */
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #ffd700;
+  color: #000;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 15px 25px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.floating-btn:hover {
+  background-color: #fff;
+  transform: scale(1.1);
+}
+
+/* ===== POPUP FORM ===== */
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  background: rgba(15, 15, 40, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  border: 2px solid #ffd700;
+  color: #fff;
+}
+
+.popup-content input,
+.popup-content select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.popup-content button {
+  width: 100%;
+  padding: 12px;
+  background: #ffd700;
+  border: none;
+  color: #000;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 25px;
+  color: #ffd700;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ddd;
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <div class="logo-text">
+    <h1>Nama National High School</h1>
+    <span>Excellence • Discipline • Service</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+
+    <div class="dropdown">
+      <a href="#" onclick="toggleDropdown(event)">About ▾</a>
+      <div class="dropdown-content">
+        <a href="mission.html">Mission & Vision</a>
+        <a href="history.html">History</a>
+        <a href="administration.html">Administration</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#" onclick="toggleDropdown(event)">Academics ▾</a>
+      <div class="dropdown-content">
+        <a href="junior.html">Junior High</a>
+        <a href="senior.html">Senior High</a>
+        <a href="departments.html">Departments</a>
+      </div>
+    </div>
+
+    <a href="teachers.html">Teachers</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<div class="content">
+  <h1>Welcome to NNHS</h1>
+  <p>
+    We're delighted to have you join our community of learners. At NNHS, we are committed to providing quality education in a safe, inclusive, and inspiring environment.
+    <br><br>
+    <strong>Ma’am Roda de Guzman Johnson</strong><br>
+    Principal, Nama National High School
+  </p>
+</div>
+
+<!-- ===== ENROLL BUTTON ===== -->
+<a href="#" class="floating-btn" onclick="openForm()">📘 Enroll Now</a>
+
+<!-- ===== POPUP FORM WITH FORMSUBMIT ===== -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeForm()">&times;</span>
+    <h2>Enrollment Form</h2>
+    <form action="https://formsubmit.co/pmtroopsjester@gmail.com" method="POST" autocomplete="on">
+      <!-- FormSubmit hidden fields -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New Enrollment Submission">
+
+      <input type="text" name="full_name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="contact" placeholder="Contact Number" required>
+      <select name="grade_level" required>
+        <option value="">Select Grade Level</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>Grade 11</option>
+        <option>Grade 12</option>
+      </select>
+      <button type="submit">Submit Enrollment</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  &copy; 2026 Nama National High School | All Rights Reserved
+</footer>
+
+<script>
+/* OPEN/CLOSE POPUP */
+function openForm() {
+  document.getElementById("popup").style.display = "flex";
+}
+function closeForm() {
+  document.getElementById("popup").style.display = "none";
+}
+
+/* DROPDOWN TOGGLE */
+function toggleDropdown(event) {
+  event.preventDefault();
+  const dropdown = event.target.parentElement;
+
+  document.querySelectorAll(".dropdown").forEach(d => {
+    if (d !== dropdown) d.classList.remove("active");
+  });
+
+  dropdown.classList.toggle("active");
+}
+
+/* CLOSE DROPDOWN WHEN CLICKING OUTSIDE */
+window.addEventListener("click", function(e) {
+  if (!e.target.closest(".dropdown")) {
+    document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("active"));
+  }
+});
+</script>
+
+</body>
+</html>
